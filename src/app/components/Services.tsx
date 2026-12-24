@@ -37,7 +37,7 @@ export function Services() {
                 products. Modern tech stack, clean code, and documentation that
                 actually makes sense.
               </p>
-              <p className='text-sm text-muted-foreground/70'>
+              <p className='text-sm text-muted-foreground'>
                 React, Node.js, Python, PostgreSQL, and whatever else actually
                 fits your needs (not what's trendy on Hacker News).
               </p>
@@ -51,7 +51,7 @@ export function Services() {
                 it actually usable. We talk to your users so you don't have to
                 guess what they want.
               </p>
-              <p className='text-sm text-muted-foreground/70'>
+              <p className='text-sm text-muted-foreground'>
                 User research, prototyping, information architecture, and design
                 that prioritizes clarity over "wow factor."
               </p>
@@ -65,7 +65,7 @@ export function Services() {
                 you actually listen to and engage with your customers, not just
                 market to them.
               </p>
-              <p className='text-sm text-muted-foreground/70'>
+              <p className='text-sm text-muted-foreground'>
                 Custom solutions or thoughtful integrations with existing tools.
                 Whatever helps you build real relationships, not just databases.
               </p>
@@ -79,7 +79,7 @@ export function Services() {
                 honest answers to "should we build this ourselves or buy
                 something?" questions.
               </p>
-              <p className='text-sm text-muted-foreground/70'>
+              <p className='text-sm text-muted-foreground'>
                 We've made enough mistakes to help you avoid the common ones.
                 And we'll admit when something is outside our expertise.
               </p>
@@ -92,7 +92,7 @@ export function Services() {
                 Set up analytics that tell you what's actually happening, not
                 just vanity metrics. Dashboards that people actually use.
               </p>
-              <p className='text-sm text-muted-foreground/70'>
+              <p className='text-sm text-muted-foreground'>
                 Customer behavior analysis, A/B testing, data pipelines, and
                 reporting that informs decisions instead of decorating slides.
               </p>
@@ -106,7 +106,7 @@ export function Services() {
                 inherited). Bug fixes, feature updates, and someone to call when
                 things go wrong.
               </p>
-              <p className='text-sm text-muted-foreground/70'>
+              <p className='text-sm text-muted-foreground'>
                 We're not going to ghost you after launch. Retainer agreements
                 that are actually flexible.
               </p>
@@ -229,7 +229,7 @@ export function Services() {
           >
             Get in touch
           </Link>
-          <p className='text-sm text-muted-foreground/70 mt-4'>
+          <p className='text-sm text-muted-foreground mt-4'>
             No sales calls. Just a short note — or email us at{' '}
             <a
               href='mailto:hello@gudenuf.com'
