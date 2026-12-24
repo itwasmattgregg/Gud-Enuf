@@ -1,162 +1,187 @@
 import { Link } from "react-router";
-import { CheckCircle2, XCircle, ArrowRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { ImageWithFallback } from "./figma/ImageWithFallback";
 import { ContactForm } from "./ContactForm";
+
+const worksWith = [
+  "Nonprofits, cooperatives, and community organizations",
+  "Small businesses and mission-driven founders avoiding VC pressure",
+  "Teams tired of rebuilding the same system every two years",
+  "Organizations that want a long-term partner, not a vendor",
+  "Teams building sustainable, profitable businesses (not chasing unicorn exits)",
+];
+
+const doesNotWorkWith = [
+  'VC-funded businesses obsessed with "growth at all costs"',
+  "Teams with big egos who think they know better than their users",
+  'Anyone expecting us to "hustle" or work nights and weekends',
+  "Projects that exploit users or communities for profit",
+];
+
+const philosophy = [
+  {
+    number: "01",
+    title: "Good enough",
+    body: '"Good enough" isn\'t settling — it\'s restraint. It\'s the discipline to stop when something works well and resist complexity that adds no real value.',
+  },
+  {
+    number: "02",
+    title: "Built to last",
+    body: "We optimize for year five, not launch day. Maintainable code, clear architecture, and honest documentation outlast any sprint cycle.",
+  },
+  {
+    number: "03",
+    title: "For people, not profit",
+    body: "Technology should strengthen communities and support cooperation — not trap organizations in systems optimized for someone else's growth targets.",
+  },
+];
 
 export function Home() {
   return (
     <div>
-      {/* Hero Section */}
-      <section className="container mx-auto px-4 py-20 md:py-32">
-        <div className="max-w-4xl mx-auto text-center">
-          <h1 className="text-5xl md:text-7xl mb-6">
-            Software that's<br />
-            <span className="italic">actually</span> gud enuf.
-          </h1>
-          <p className="text-xl md:text-2xl text-muted-foreground mb-8 max-w-2xl mx-auto">
-            We build sustainable software systems designed to reduce complexity, stay maintainable for years, and serve the people who depend on them — not growth targets.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link
-              to="/services"
-              className="inline-flex items-center justify-center gap-2 px-8 py-3 bg-primary text-primary-foreground rounded-lg hover:bg-primary/90 transition-colors"
-            >
-              What we do
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-            <Link
-              to="/about"
-              className="inline-flex items-center justify-center gap-2 px-8 py-3 border-2 border-primary rounded-lg hover:bg-accent transition-colors"
-            >
-              Who we are
-            </Link>
+      <section className="relative overflow-hidden">
+        <div className="mx-auto grid max-w-6xl gap-12 px-5 pb-16 pt-14 md:grid-cols-12 md:gap-8 md:px-8 md:pb-24 md:pt-20 lg:pt-24">
+          <div className="md:col-span-8">
+            <p className="mb-8 text-[0.72rem] font-semibold uppercase tracking-[0.22em] text-primary">
+              Minnesota Benefit Corporation
+            </p>
+            <h1 className="max-w-4xl text-[clamp(2.7rem,9vw,7.25rem)] leading-[0.9] tracking-[-0.045em]">
+              Software that's
+              <br />
+              <span className="italic font-medium">actually</span> gud enuf.
+            </h1>
+          </div>
+
+          <div className="flex flex-col justify-end md:col-span-4 md:pb-2">
+            <p className="text-lg leading-relaxed text-muted-foreground md:text-[1.15rem]">
+              We build sustainable software systems designed to reduce complexity, stay maintainable for years, and serve the people who depend on them — not growth targets.
+            </p>
+            <div className="mt-8 flex flex-col gap-3">
+              <Link
+                to="/services"
+                className="group inline-flex items-center justify-between gap-4 border-b border-foreground pb-3 text-lg text-foreground transition-colors hover:text-primary"
+              >
+                What we do
+                <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
+              </Link>
+              <Link
+                to="/about"
+                className="group inline-flex items-center justify-between gap-4 border-b border-border pb-3 text-lg text-muted-foreground transition-colors hover:border-foreground hover:text-foreground"
+              >
+                Who we are
+                <ArrowUpRight className="h-5 w-5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </Link>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Image Section */}
-      <section className="container mx-auto px-4 py-12">
-        <div className="max-w-5xl mx-auto">
-          <ImageWithFallback 
-            src="https://images.unsplash.com/photo-1757447247468-fe0962f638fa?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxyZWxheGVkJTIwZGV2ZWxvcGVyJTIwY29mZmVlJTIwbGFwdG9wfGVufDF8fHx8MTc3MjEyNjgwNXww&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral"
-            alt="Relaxed developer working"
-            className="w-full h-[400px] object-cover rounded-2xl"
+      <section className="px-0">
+        <figure>
+          <ImageWithFallback
+            src="https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=2000&q=80"
+            alt="Fountain pen resting on handwritten notes"
+            className="h-[46vw] max-h-[560px] min-h-[220px] w-full object-cover object-[center_62%]"
           />
-        </div>
+        </figure>
       </section>
 
-      {/* Philosophy Section */}
-      <section className="container mx-auto px-4 py-20">
-        <div className="max-w-4xl mx-auto">
-          <h2 className="text-4xl md:text-5xl mb-12 text-center">
+      <section className="mx-auto max-w-6xl px-5 py-20 md:px-8 md:py-28">
+        <div className="mb-14 max-w-3xl">
+          <p className="mb-4 text-[0.72rem] font-semibold uppercase tracking-[0.22em] text-primary">
+            Client fit
+          </p>
+          <h2 className="text-[clamp(2.4rem,5vw,4.25rem)] leading-[0.95]">
             We're intentionally selective.
           </h2>
-          
-          <div className="grid md:grid-cols-2 gap-8">
-            <div className="space-y-6">
-              <h3 className="text-2xl mb-4">We work with:</h3>
-              <div className="space-y-4">
-                <div className="flex gap-3">
-                  <CheckCircle2 className="w-6 h-6 text-primary flex-shrink-0 mt-1" />
-                  <p>Nonprofits, cooperatives, and community organizations</p>
-                </div>
-                <div className="flex gap-3">
-                  <CheckCircle2 className="w-6 h-6 text-primary flex-shrink-0 mt-1" />
-                  <p>Small businesses and mission-driven founders avoiding VC pressure</p>
-                </div>
-                <div className="flex gap-3">
-                  <CheckCircle2 className="w-6 h-6 text-primary flex-shrink-0 mt-1" />
-                  <p>Teams tired of rebuilding the same system every two years</p>
-                </div>
-                <div className="flex gap-3">
-                  <CheckCircle2 className="w-6 h-6 text-primary flex-shrink-0 mt-1" />
-                  <p>Organizations that want a long-term partner, not a vendor</p>
-                </div>
-                <div className="flex gap-3">
-                  <CheckCircle2 className="w-6 h-6 text-primary flex-shrink-0 mt-1" />
-                  <p>Teams building sustainable, profitable businesses (not chasing unicorn exits)</p>
-                </div>
-              </div>
-            </div>
+        </div>
 
-            <div className="space-y-6">
-              <h3 className="text-2xl mb-4">We don't work with:</h3>
-              <div className="space-y-4">
-                <div className="flex gap-3">
-                  <XCircle className="w-6 h-6 text-red-600 flex-shrink-0 mt-1" />
-                  <p>VC-funded businesses obsessed with "growth at all costs"</p>
-                </div>
-                <div className="flex gap-3">
-                  <XCircle className="w-6 h-6 text-red-600 flex-shrink-0 mt-1" />
-                  <p>Teams with big egos who think they know better than their users</p>
-                </div>
-                <div className="flex gap-3">
-                  <XCircle className="w-6 h-6 text-red-600 flex-shrink-0 mt-1" />
-                  <p>Anyone expecting us to "hustle" or work nights and weekends</p>
-                </div>
-                <div className="flex gap-3">
-                  <XCircle className="w-6 h-6 text-red-600 flex-shrink-0 mt-1" />
-                  <p>Projects that exploit users or communities for profit</p>
-                </div>
-              </div>
-            </div>
+        <div className="grid gap-14 md:grid-cols-2 md:gap-0">
+          <div className="md:pr-12">
+            <h3 className="mb-8 text-2xl md:text-3xl">We work with:</h3>
+            <ul className="divide-y divide-border border-y border-border">
+              {worksWith.map((item) => (
+                <li key={item} className="flex gap-4 py-5 text-lg leading-snug">
+                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" aria-hidden="true" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="md:border-l md:border-border md:pl-12">
+            <h3 className="mb-8 text-2xl md:text-3xl">We don't work with:</h3>
+            <ul className="divide-y divide-border border-y border-border">
+              {doesNotWorkWith.map((item) => (
+                <li key={item} className="flex gap-4 py-5 text-lg leading-snug text-muted-foreground">
+                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-destructive" aria-hidden="true" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </section>
 
-      {/* Values Section */}
-      <section className="bg-accent py-20">
-        <div className="container mx-auto px-4">
-          <div className="max-w-4xl mx-auto">
-            <h2 className="text-4xl md:text-5xl mb-12 text-center">
-              Our philosophy is simple.
+      <section className="bg-[#ebe4d6]">
+        <div className="mx-auto max-w-6xl px-5 py-20 md:px-8 md:py-28">
+          <div className="mb-14 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+            <div>
+              <p className="mb-4 text-[0.72rem] font-semibold uppercase tracking-[0.22em] text-primary">
+                How we think
+              </p>
+              <h2 className="text-[clamp(2.4rem,5vw,4.25rem)] leading-[0.95]">
+                Our philosophy is simple.
+              </h2>
+            </div>
+          </div>
+
+          <div className="divide-y divide-[#d3cabb] border-y border-[#d3cabb]">
+            {philosophy.map((item) => (
+              <article
+                key={item.number}
+                className="grid gap-4 py-10 md:grid-cols-12 md:gap-8 md:py-12"
+              >
+                <p className="font-display text-3xl text-primary md:col-span-2 md:text-4xl">
+                  {item.number}
+                </p>
+                <h3 className="text-3xl md:col-span-4 md:text-4xl">{item.title}</h3>
+                <p className="text-lg leading-relaxed text-muted-foreground md:col-span-6">
+                  {item.body}
+                </p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-[#1c1916] text-[#f3efe6]">
+        <div className="mx-auto grid max-w-6xl gap-10 px-5 py-20 md:grid-cols-12 md:px-8 md:py-28">
+          <p className="text-[0.72rem] font-semibold uppercase tracking-[0.22em] text-[#b7c7b4] md:col-span-4">
+            Minnesota Benefit Corporation
+          </p>
+          <p className="font-display text-[clamp(1.7rem,3.4vw,2.75rem)] leading-[1.2] tracking-[-0.03em] md:col-span-8">
+            We are a <strong className="font-semibold">Minnesota Benefit Corporation</strong> — legally committed to considering community impact, worker well-being, and long-term sustainability alongside profit. We reinvest in the communities we're part of.
+          </p>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-5 py-20 md:px-8 md:py-28">
+        <div className="grid gap-12 md:grid-cols-12 md:gap-16">
+          <div className="md:col-span-5">
+            <p className="mb-4 text-[0.72rem] font-semibold uppercase tracking-[0.22em] text-primary">
+              Start a conversation
+            </p>
+            <h2 className="text-[clamp(2.4rem,5vw,4rem)] leading-[0.95]">
+              Sound like your kind of people?
             </h2>
-
-            <div className="grid md:grid-cols-3 gap-8">
-              <div className="bg-card p-8 rounded-xl border border-border">
-                <h3 className="text-2xl mb-3">Good enough</h3>
-                <p className="text-muted-foreground">
-                  "Good enough" isn't settling — it's restraint. It's the discipline to stop when something works well and resist complexity that adds no real value.
-                </p>
-              </div>
-
-              <div className="bg-card p-8 rounded-xl border border-border">
-                <h3 className="text-2xl mb-3">Built to last</h3>
-                <p className="text-muted-foreground">
-                  We optimize for year five, not launch day. Maintainable code, clear architecture, and honest documentation outlast any sprint cycle.
-                </p>
-              </div>
-
-              <div className="bg-card p-8 rounded-xl border border-border">
-                <h3 className="text-2xl mb-3">For people, not profit</h3>
-                <p className="text-muted-foreground">
-                  Technology should strengthen communities and support cooperation — not trap organizations in systems optimized for someone else's growth targets.
-                </p>
-              </div>
-            </div>
+            <p className="mt-6 max-w-md text-xl leading-relaxed text-muted-foreground">
+              If you're nodding along and not rolling your eyes, we should probably talk.
+            </p>
           </div>
-        </div>
-      </section>
-
-      {/* Benefit Corp Section */}
-      <section className="container mx-auto px-4 py-12">
-        <div className="max-w-3xl mx-auto text-center border border-border rounded-xl p-8">
-          <p className="text-muted-foreground text-lg">
-            We are a <strong>Minnesota Benefit Corporation</strong> — legally committed to considering community impact, worker well-being, and long-term sustainability alongside profit. We reinvest in the communities we're part of.
-          </p>
-        </div>
-      </section>
-
-      {/* CTA Section */}
-      <section className="container mx-auto px-4 py-20">
-        <div className="max-w-xl mx-auto text-center">
-          <h2 className="text-4xl md:text-5xl mb-6">
-            Sound like your kind of people?
-          </h2>
-          <p className="text-xl text-muted-foreground mb-8">
-            If you're nodding along and not rolling your eyes, we should probably talk.
-          </p>
-          <ContactForm />
+          <div className="md:col-span-7 md:pt-8">
+            <ContactForm />
+          </div>
         </div>
       </section>
     </div>
